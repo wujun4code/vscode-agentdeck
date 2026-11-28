@@ -1,0 +1,15 @@
+{
+  "name": "@agentdeck/daemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "agentdeck-daemon": "./dist/index.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.mjs",
+    "start": "node ./dist/index.mjs start",
+    "dev": "npx tsx ./src/index.ts start"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "OrcaBridge M1 — VS Code Agent Control Plane",
+  "description": "VS Code extension, out-of-process daemon, Git worktree manager, and Telegram-to-Antigravity remote control bridge (M1).",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

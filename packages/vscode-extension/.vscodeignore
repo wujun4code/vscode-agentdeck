@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+src/**
+tsconfig.json
+*.ts
+*.map
+*.vsix
+.gitignore
+node_modules/**
+!dist/extension.js
+!daemon/index.mjs
+!media/icon.png

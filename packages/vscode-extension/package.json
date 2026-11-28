@@ -1,0 +1,179 @@
+{
+  "name": "agentdeck-vscode",
+  "displayName": "AgentDeck — Multi-Agent & IM Control Plane",
+  "description": "VS Code extension + persistent local daemon to orchestrate Antigravity, Codex & Claude Code agents in parallel with Git Worktrees and remote IM control.",
+  "version": "0.1.0",
+  "publisher": "agentdeck",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "antigravity",
+    "codex",
+    "claude-code",
+    "telegram",
+    "worktree",
+    "remote",
+    "multi-agent"
+  ],
+  "qna": "marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/agentdeck.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["AI", "SCM Providers", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentdeck",
+          "title": "AgentDeck",
+          "icon": "$(radio-tower)"
+        }
+      ]
+    },
+    "views": {
+      "agentdeck": [
+        {
+          "id": "agentdeck.workspaces",
+          "name": "Workspaces & Worktrees"
+        },
+        {
+          "id": "agentdeck.sessions",
+          "name": "Agent Sessions"
+        },
+        {
+          "id": "agentdeck.approvals",
+          "name": "Pending Approvals"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentdeck.refresh",
+        "title": "AgentDeck: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "agentdeck.startDaemon",
+        "title": "AgentDeck: Start / Reconnect Daemon"
+      },
+      {
+        "command": "agentdeck.stopDaemon",
+        "title": "AgentDeck: Stop Background Daemon"
+      },
+      {
+        "command": "agentdeck.configureTelegram",
+        "title": "AgentDeck: Configure Telegram Bot & Whitelist"
+      },
+      {
+        "command": "agentdeck.createWorktree",
+        "title": "AgentDeck: Create Isolated Git Worktree",
+        "icon": "$(git-branch-create)"
+      },
+      {
+        "command": "agentdeck.openWorktreeWindow",
+        "title": "AgentDeck: Open Worktree in New Window",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "agentdeck.sendPrompt",
+        "title": "AgentDeck: Send Prompt to Agent (Antigravity / Codex / Claude Code)",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "agentdeck.approveAction",
+        "title": "Approve Action",
+        "icon": "$(check)"
+      },
+      {
+        "command": "agentdeck.denyAction",
+        "title": "Deny Action",
+        "icon": "$(close)"
+      },
+      {
+        "command": "agentdeck.reviewDiff",
+        "title": "Review File Diff",
+        "icon": "$(diff)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentdeck.createWorktree",
+          "when": "view == agentdeck.workspaces",
+          "group": "navigation"
+        },
+        {
+          "command": "agentdeck.refresh",
+          "when": "view == agentdeck.workspaces",
+          "group": "navigation"
+        },
+        {
+          "command": "agentdeck.sendPrompt",
+          "when": "view == agentdeck.sessions",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "agentdeck.openWorktreeWindow",
+          "when": "viewItem == worktree",
+          "group": "inline"
+        },
+        {
+          "command": "agentdeck.approveAction",
+          "when": "viewItem == approval",
+          "group": "inline@1"
+        },
+        {
+          "command": "agentdeck.denyAction",
+          "when": "viewItem == approval",
+          "group": "inline@2"
+        },
+        {
+          "command": "agentdeck.reviewDiff",
+          "when": "viewItem == modifiedFile",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AgentDeck",
+      "properties": {
+        "agentDeck.daemonEntryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to daemon/index.mjs (auto-detected from bundled daemon or monorepo)."
+        },
+        "agentDeck.socketPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override for Daemon Unix socket or Windows Named Pipe."
+        },
+        "agentDeck.autoStartDaemon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically spawn the detached background Daemon when VS Code opens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:extension": "npx --yes esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "build:daemon": "npx --yes esbuild ../daemon/src/index.ts --bundle --platform=node --format=esm --outfile=daemon/index.mjs",
+    "build": "npm run build:extension && npm run build:daemon",
+    "vscode:prepublish": "npm run build",
+    "package": "npm run build && npx --yes @vscode/vsce package --no-dependencies"
+  }
+}
